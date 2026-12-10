@@ -8,6 +8,7 @@ import com.luxe.music.data.settings.SettingsKeys
 import com.luxe.music.R
 import javax.inject.Inject
 import javax.inject.Singleton
+import kotlinx.coroutines.runBlocking
 
 @Singleton
 class ThemeManager @Inject constructor(
@@ -15,8 +16,8 @@ class ThemeManager @Inject constructor(
 ) {
 
     fun applyTheme(activity: Activity) {
-        val uiStyle = settingsDataStore.get(SettingsKeys.UI_STYLE) ?: "default"
-        val accentTheme = settingsDataStore.get(SettingsKeys.ACCENT_THEME) ?: "deluxe"
+        val uiStyle = runBlocking { settingsDataStore.get(SettingsKeys.UI_STYLE) } ?: "default"
+        val accentTheme = runBlocking { settingsDataStore.get(SettingsKeys.ACCENT_THEME) } ?: "deluxe"
 
         when (uiStyle) {
             "neumorphism" -> activity.setTheme(R.style.AppTheme_Neumorphism)
