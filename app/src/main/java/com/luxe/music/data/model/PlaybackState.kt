@@ -5,12 +5,12 @@ import kotlinx.serialization.Serializable
 
 @Serializable
 sealed interface PlaybackState {
-    data class Idle : PlaybackState
-    data class Buffering : PlaybackState
+    data object Idle : PlaybackState
+    data object Buffering : PlaybackState
     data class Ready(val positionMs: Long, val durationMs: Long) : PlaybackState
     data class Playing(val positionMs: Long, val durationMs: Long) : PlaybackState
     data class Paused(val positionMs: Long, val durationMs: Long) : PlaybackState
-    data class Ended : PlaybackState
+    data object Ended : PlaybackState
     data class Error(val message: String) : PlaybackState
 
     companion object {
