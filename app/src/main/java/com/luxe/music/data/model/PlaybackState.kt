@@ -14,8 +14,8 @@ sealed interface PlaybackState {
     data class Error(val message: String) : PlaybackState
 
     companion object {
-        val IDLE = Idle()
-        val BUFFERING = Buffering()
+        val IDLE = Idle
+        val BUFFERING = Buffering
     }
 
     fun toJson(): String {
@@ -29,12 +29,16 @@ sealed interface PlaybackState {
     fun isError(): Boolean = this is Error
 
     fun getPositionMs(): Long = when (this) {
-        is Ready, is Playing, is Paused -> positionMs
+        is Ready -> positionMs
+        is Playing -> positionMs
+        is Paused -> positionMs
         else -> 0L
     }
 
     fun getDurationMs(): Long = when (this) {
-        is Ready, is Playing, is Paused -> durationMs
+        is Ready -> durationMs
+        is Playing -> durationMs
+        is Paused -> durationMs
         else -> 0L
     }
 
