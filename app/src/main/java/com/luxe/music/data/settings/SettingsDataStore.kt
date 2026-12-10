@@ -15,7 +15,7 @@ import javax.inject.Singleton
 
 @Singleton
 class SettingsDataStore @Inject constructor(
-    @androidx.hilt.android.qualifiers.ApplicationContext context: Context
+    @dagger.hilt.android.qualifiers.ApplicationContext context: Context
 ) {
 
     private val dataStore: RxDataStore<Preferences> = RxDataStoreBuilder(
