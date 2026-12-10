@@ -25,6 +25,7 @@ import androidx.lifecycle.lifecycleScope
 import androidx.webkit.WebViewAssetLoader
 import com.luxe.music.R
 import com.luxe.music.player.LuxeMediaController
+import com.luxe.music.ui.theme.ThemeManager
 import com.luxe.music.util.CoroutineScopes
 import com.luxe.music.util.Logger
 import dagger.hilt.android.AndroidEntryPoint
