@@ -9,7 +9,7 @@ object ListConverter {
     @TypeConverter
     @JvmStatic
     fun listToJson(list: List<String>?): String? =
-        list?.let { json.encodeToString(it) }
+        list?.let { json.encodeToString<List<String>>(it) }
 
     @TypeConverter
     @JvmStatic
