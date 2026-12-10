@@ -8,15 +8,7 @@ import kotlinx.serialization.Serializable
 
 @Entity(
     tableName = "playlists",
-    indices = [Index(value = ["name"])],
-    foreignKeys = [
-        ForeignKey(
-            entity = Song::class,
-            parentColumns = ["id"],
-            childColumns = ["songId"],
-            onDelete = ForeignKey.CASCADE
-        )
-    ]
+    indices = [Index(value = ["name"])]
 )
 @Serializable
 data class Playlist(
