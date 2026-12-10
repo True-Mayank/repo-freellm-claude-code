@@ -5,7 +5,6 @@
         <item name="colorPrimaryContainer">@color/accent_deluxe_secondary</item>
         <item name="colorSecondary">@color/accent_deluxe_primary</item>
         <item name="colorSurface">@color/luxe_surface</item>
-        <item name="colorBackground">@color/luxe_bg</item>
         <item name="colorOnPrimary">@color/luxe_on_primary</item>
         <item name="colorOnSurface">@color/luxe_on_surface</item>
         <item name="colorOnSurfaceVariant">@color/luxe_on_surface_variant</item>
