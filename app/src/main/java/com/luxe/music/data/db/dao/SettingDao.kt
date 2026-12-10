@@ -22,6 +22,6 @@ interface SettingDao {
     @Query("DELETE FROM settings WHERE key = :key")
     suspend fun delete(key: String): Int
 
-    @RawQuery(observedEntities = [Setting::class])
+    @Query("SELECT * FROM settings WHERE key = :key")
     fun observe(key: String): Flow<Setting?>
 }

@@ -34,9 +34,9 @@ interface PlaylistDao {
     @Query("SELECT * FROM playlists WHERE isSmart = 0 ORDER BY name ASC")
     suspend fun getUserPlaylists(): List<Playlist>
 
-    @RawQuery(observedEntities = [Playlist::class])
+    @Query("SELECT * FROM playlists ORDER BY createdAt DESC")
     fun observeAll(): Flow<List<Playlist>>
 
-    @RawQuery(observedEntities = [Playlist::class])
+    @Query("SELECT * FROM playlists WHERE isSmart = 0 ORDER BY name ASC")
     fun observeUserPlaylists(): Flow<List<Playlist>>
 }

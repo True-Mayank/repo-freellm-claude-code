@@ -70,13 +70,13 @@ interface SongDao {
     @Query("SELECT * FROM songs WHERE folderUri = :folderUri ORDER BY RANDOM() LIMIT 1")
     suspend fun getRandomSongFromFolder(folderUri: String): Song?
 
-    @RawQuery(observedEntities = [Song::class])
+    @Query("SELECT * FROM songs WHERE folderUri = :folderUri ORDER BY title ASC")
     fun observeAllSongs(folderUri: String): Flow<List<Song>>
 
-    @RawQuery(observedEntities = [Song::class])
+    @Query("SELECT * FROM songs WHERE folderUri = :folderUri AND isFavorite = 1 ORDER BY title ASC")
     fun observeFavorites(folderUri: String): Flow<List<Song>>
 
-    @RawQuery(observedEntities = [Song::class])
+    @Query("SELECT * FROM songs WHERE folderUri = :folderUri ORDER BY lastPlayedAt DESC LIMIT :limit")
     fun observeRecentlyPlayed(folderUri: String, limit: Int): Flow<List<Song>>
 
     companion object {
