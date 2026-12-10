@@ -119,7 +119,7 @@ class MainActivity : AppCompatActivity() {
         webView.webChromeClient = WebChromeClient()
         webView.webViewClient = object : WebViewClient() {
             override fun shouldInterceptRequest(view: WebView?, url: String?): WebResourceResponse? {
-                return webViewAssetLoader.shouldInterceptRequest(url) ??
+                return webViewAssetLoader.shouldInterceptRequest(url) ?:
                     super.shouldInterceptRequest(view, url)
             }
 
