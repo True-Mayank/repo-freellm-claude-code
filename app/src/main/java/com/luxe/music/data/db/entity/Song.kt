@@ -31,5 +31,8 @@ data class Song(
     val genre: String? = null,
     val year: Int? = null,
     val composer: String? = null,
-    val isFavorite: Boolean = false
+    val isFavorite: Boolean = false,
+    val lastPlayedAt: Long? = null,
+    val playCount: Int = 0,
+    val dateAdded: Long = System.currentTimeMillis()
 )
