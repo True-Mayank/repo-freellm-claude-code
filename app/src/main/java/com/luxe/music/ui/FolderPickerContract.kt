@@ -4,9 +4,9 @@ import android.content.Intent
 import android.net.Uri
 import androidx.activity.result.contract.ActivityResultContract
 
-class FolderPickerContract : ActivityResultContract<FolderPickerInput, FolderPickerResult>() {
+class FolderPickerContract : ActivityResultContract<FolderPickerContract.FolderPickerInput, FolderPickerContract.FolderPickerResult>() {
 
-    override fun createIntent(context: android.content.Context, input: FolderPickerInput): Intent {
+    override fun createIntent(context: android.content.Context, input: FolderPickerContract.FolderPickerInput): Intent {
         return Intent(Intent.ACTION_OPEN_DOCUMENT_TREE).apply {
             addFlags(
                 Intent.FLAG_GRANT_READ_URI_PERMISSION or
@@ -18,11 +18,11 @@ class FolderPickerContract : ActivityResultContract<FolderPickerInput, FolderPic
         }
     }
 
-    override fun parseResult(resultCode: Int, intent: Intent?): FolderPickerResult {
+    override fun parseResult(resultCode: Int, intent: Intent?): FolderPickerContract.FolderPickerResult {
         return if (resultCode == android.app.Activity.RESULT_OK && intent?.data != null) {
-            FolderPickerResult.Success(intent.data!!)
+            FolderPickerContract.FolderPickerResult.Success(intent.data!!)
         } else {
-            FolderPickerResult.Cancelled
+            FolderPickerContract.FolderPickerResult.Cancelled
         }
     }
 

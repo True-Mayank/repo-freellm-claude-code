@@ -8,6 +8,7 @@ import android.net.Uri
 import android.provider.DocumentsContract
 import android.util.Base64
 import android.webkit.JavascriptInterface
+import com.luxe.music.data.model.QueueItem
 import com.luxe.music.player.LuxeMediaController
 import com.luxe.music.util.Logger
 import kotlinx.coroutines.CoroutineScope
@@ -55,42 +56,42 @@ class JavaScriptBridge @Inject constructor(
 
     @JavascriptInterface
     fun nativePlay() {
-        mediaController.togglePlayPause()
+        scope.launch(Dispatchers.IO) { mediaController.togglePlayPause() }
     }
 
     @JavascriptInterface
     fun nativePause() {
-        mediaController.togglePlayPause()
+        scope.launch(Dispatchers.IO) { mediaController.togglePlayPause() }
     }
 
     @JavascriptInterface
     fun nativeNext() {
-        mediaController.playNext()
+        scope.launch(Dispatchers.IO) { mediaController.playNext() }
     }
 
     @JavascriptInterface
     fun nativePrevious() {
-        mediaController.playPrevious()
+        scope.launch(Dispatchers.IO) { mediaController.playPrevious() }
     }
 
     @JavascriptInterface
     fun nativeStop() {
-        mediaController.stop()
+        scope.launch(Dispatchers.IO) { mediaController.stop() }
     }
 
     @JavascriptInterface
     fun nativeSeek(positionMs: Long) {
-        mediaController.seekTo(positionMs)
+        scope.launch(Dispatchers.IO) { mediaController.seekTo(positionMs) }
     }
 
     @JavascriptInterface
     fun nativeSetRepeat(repeat: Boolean) {
-        mediaController.setRepeatMode(if (repeat) 1 else 0)
+        scope.launch(Dispatchers.IO) { mediaController.setRepeatMode(if (repeat) 1 else 0) }
     }
 
     @JavascriptInterface
     fun nativeSetShuffle(shuffle: Boolean) {
-        mediaController.setShuffleMode(if (shuffle) 1 else 0)
+        scope.launch(Dispatchers.IO) { mediaController.setShuffleMode(if (shuffle) 1 else 0) }
     }
 
     // Audio Effects
