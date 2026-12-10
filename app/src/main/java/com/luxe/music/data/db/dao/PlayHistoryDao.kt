@@ -34,7 +34,7 @@ interface PlayHistoryDao {
     @Query("SELECT songId, COUNT(*) as playCount FROM play_history GROUP BY songId ORDER BY playCount DESC LIMIT :limit")
     suspend fun getTopPlayedSongs(limit: Int): List<TopPlayedSong>
 
-    @RawQuery(observedEntities = [PlayHistory::class])
+    @Query("SELECT * FROM play_history ORDER BY playedAt DESC LIMIT :limit")
     fun observeRecentHistory(limit: Int): Flow<List<PlayHistory>>
 
     data class TopPlayedSong(
