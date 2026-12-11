@@ -1,13 +1,10 @@
 package com.luxe.music.player
 
-import android.app.Notification
 import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
-import android.graphics.Bitmap
-import android.media.session.MediaSession
 import androidx.core.app.NotificationCompat
 import androidx.media3.session.MediaController
 import androidx.media3.session.MediaSession
@@ -68,8 +65,6 @@ class PlaybackNotificationManager @Inject constructor(
 
         val title = controller.getCurrentMediaItem()?.mediaMetadata?.title ?: "LUXE Music"
         val artist = controller.getCurrentMediaItem()?.mediaMetadata?.artist ?: "Unknown Artist"
-        val artwork = controller.getCurrentMediaItem()?.mediaMetadata?.artwork
-
         val builder = NotificationCompat.Builder(context, CHANNEL_ID)
             .setSmallIcon(R.drawable.ic_notification_music)
             .setContentTitle(title)
@@ -80,18 +75,10 @@ class PlaybackNotificationManager @Inject constructor(
             .setOnlyAlertOnce(true)
             .setCategory(NotificationCompat.CATEGORY_TRANSPORT)
             .setPriority(NotificationCompat.PRIORITY_LOW)
-            .setStyle(androidx.media.app.NotificationCompat.MediaStyle()
-                .setMediaSession(mediaSession?.sessionToken)
-                .setShowActionsInCompactView(0, 1, 2))
             .addAction(R.drawable.ic_previous, "Previous", createActionPendingIntent("previous"))
             .addAction(if (isPlaying) R.drawable.ic_pause else R.drawable.ic_play,
                 if (isPlaying) "Pause" else "Play", createActionPendingIntent("play_pause"))
             .addAction(R.drawable.ic_next, "Next", createActionPendingIntent("next"))
-
-        artwork?.let { bitmap ->
-            builder.setLargeIcon(bitmap)
-        }
-
         val notification = builder.build()
         notificationManager?.notify(NOTIFICATION_ID, notification)
 

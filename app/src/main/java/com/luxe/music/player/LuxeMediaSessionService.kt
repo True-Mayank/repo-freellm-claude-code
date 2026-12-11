@@ -15,11 +15,7 @@ import androidx.media3.exoplayer.ExoPlayer
 import androidx.media3.session.MediaController
 import androidx.media3.session.MediaSession
 import androidx.media3.session.MediaSessionService
-import androidx.media3.session.SessionCommand
-import androidx.media3.session.SessionCommandGroup
-import androidx.media3.session.SessionResult
-import com.google.common.util.concurrent.ListenableFuture
-import com.luxe.music.data.model.PlaybackState
+import androidx.media3.common.PlaybackException
 import com.luxe.music.util.Logger
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -53,30 +49,7 @@ class LuxeMediaSessionService : MediaSessionService() {
 
     private fun initializeMediaSession() {
         val session = MediaSession.Builder(this, exoPlayer!!)
-            .setSessionCommandGroup(SessionCommandGroup.DEFAULT)
             .setId("luxe_music_session")
-            .setCallback(MediaSession.Callback()
-                .setOnAddMediaItems { controller, mediaItems ->
-                    mediaItems.forEach { exoPlayer?.addMediaItem(it) }
-                    SessionResult(SessionResult.RESULT_SUCCESS)
-                }
-                .setOnSetPlaybackSpeed { controller, speed ->
-                    exoPlayer?.playbackParameters = PlaybackParameters(speed)
-                    SessionResult(SessionResult.RESULT_SUCCESS)
-                }
-                .setOnSeekTo { controller, position ->
-                    exoPlayer?.seekTo(position)
-                    SessionResult(SessionResult.RESULT_SUCCESS)
-                }
-                .setOnSetRepeatMode { controller, repeatMode ->
-                    exoPlayer?.repeatMode = repeatMode
-                    SessionResult(SessionResult.RESULT_SUCCESS)
-                }
-                .setOnSetShuffleMode { controller, shuffleMode ->
-                    exoPlayer?.shuffleMode = shuffleMode
-                    SessionResult(SessionResult.RESULT_SUCCESS)
-                }
-            )
             .build()
 
         mediaSession = session
@@ -102,7 +75,7 @@ class LuxeMediaSessionService : MediaSessionService() {
             playbackStateListener?.onPositionDiscontinuity(reason)
         }
 
-        override fun onPlayerError(error: com.google.android.exoplayer2.PlaybackException) {
+        override fun onPlayerError(error: PlaybackException) {
             Logger.e("ExoPlayer error", error)
             playbackStateListener?.onError(error)
         }
@@ -117,7 +90,7 @@ class LuxeMediaSessionService : MediaSessionService() {
     fun getMediaController(): MediaController? = mediaController
 
     fun playMediaItem(uri: String, metadata: MediaMetadata? = null) {
-        val mediaItem = MediaItem.fromUri(uri)
+        var mediaItem = MediaItem.fromUri(uri)
         metadata?.let { mediaItem = mediaItem.buildUpon().setMediaMetadata(it).build() }
         exoPlayer?.setMediaItem(mediaItem)
         exoPlayer?.prepare()
@@ -131,7 +104,7 @@ class LuxeMediaSessionService : MediaSessionService() {
     }
 
     fun togglePlayPause() {
-        exoPlayer?.playWhenReady = exoPlayer?.playWhenReady == true
+        exoPlayer?.let { it.playWhenReady = !it.playWhenReady }
     }
 
     fun seekTo(position: Long) {
@@ -185,6 +158,6 @@ class LuxeMediaSessionService : MediaSessionService() {
         fun onIsPlayingChanged(isPlaying: Boolean)
         fun onMediaItemTransition(mediaItem: MediaItem?, reason: Int)
         fun onPositionDiscontinuity(reason: Int)
-        fun onError(error: com.google.android.exoplayer2.PlaybackException)
+        fun onError(error: PlaybackException)
     }
 }
