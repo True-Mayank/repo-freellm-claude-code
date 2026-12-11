@@ -46,8 +46,20 @@ class VisualizerManager @Inject constructor(
             visualizer = Visualizer(audioSessionId)
             visualizer?.captureSize = Visualizer.getCaptureSizeRange()[1].coerceAtMost(1024)
             visualizer?.setDataCaptureListener(
-                Visualizer.OnDataCaptureListener { _, fft, _ ->
-                    processFFT(fft)
+                object : Visualizer.OnDataCaptureListener {
+                    override fun onWaveFormDataCapture(
+                        visualizer: Visualizer?,
+                        waveform: ByteArray?,
+                        samplingRate: Int
+                    ) = Unit
+
+                    override fun onFftDataCapture(
+                        visualizer: Visualizer?,
+                        fft: ByteArray?,
+                        samplingRate: Int
+                    ) {
+                        fft?.let { processFFT(it) }
+                    }
                 },
                 Visualizer.getMaxCaptureRate(),
                 false,

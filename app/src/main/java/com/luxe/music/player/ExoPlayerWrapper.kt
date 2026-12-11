@@ -7,6 +7,7 @@ import androidx.media3.common.MediaMetadata
 import androidx.media3.common.PlaybackParameters
 import androidx.media3.common.Player
 import androidx.media3.exoplayer.ExoPlayer
+import androidx.media3.common.PlaybackException
 import androidx.media3.exoplayer.source.MediaSource
 import androidx.media3.exoplayer.source.ProgressiveMediaSource
 import androidx.media3.exoplayer.upstream.DataSource
@@ -51,17 +52,26 @@ class ExoPlayerWrapper @Inject constructor(
             _playerState.value = when (state) {
                 Player.STATE_IDLE -> PlaybackState.IDLE
                 Player.STATE_BUFFERING -> PlaybackState.BUFFERING
-                Player.STATE_READY -> PlaybackState.READY
-                Player.STATE_ENDED -> PlaybackState.ENDED
+                Player.STATE_READY -> PlaybackState.Ready(
+                    exoPlayer.currentPosition,
+                    exoPlayer.duration.coerceAtLeast(0L)
+                )
+                Player.STATE_ENDED -> PlaybackState.Ended
                 else -> PlaybackState.IDLE
             }
         }
 
         override fun onIsPlayingChanged(isPlaying: Boolean) {
             if (isPlaying) {
-                _playerState.value = PlaybackState.PLAYING
+                _playerState.value = PlaybackState.Playing(
+                    exoPlayer.currentPosition,
+                    exoPlayer.duration.coerceAtLeast(0L)
+                )
             } else if (_playerState.value != PlaybackState.BUFFERING) {
-                _playerState.value = PlaybackState.PAUSED
+                _playerState.value = PlaybackState.Paused(
+                    exoPlayer.currentPosition,
+                    exoPlayer.duration.coerceAtLeast(0L)
+                )
             }
         }
 
@@ -74,15 +84,15 @@ class ExoPlayerWrapper @Inject constructor(
             // Handle seek
         }
 
-        override fun onPlayerError(error: com.google.android.exoplayer2.PlaybackException) {
-            _playerState.value = PlaybackState.ERROR(error.message)
+        override fun onPlayerError(error: PlaybackException) {
+            _playerState.value = PlaybackState.Error(error.message ?: "Playback error")
         }
     }
 
     fun playMediaItem(uri: String, metadata: MediaMetadata?) {
-        val mediaItem = MediaItem.fromUri(uri)
+        var mediaItem = MediaItem.fromUri(uri)
         metadata?.let {
-            mediaItem.buildUpon().setMediaMetadata(it).build()
+            mediaItem = mediaItem.buildUpon().setMediaMetadata(it).build()
         }
         exoPlayer.setMediaItem(mediaItem)
         exoPlayer.prepare()
